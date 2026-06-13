@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171815" />
+    <title>輪播排版室</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <div>
+          <strong>輪播排版室</strong>
+          <small>把內容，變成可直接發布的貼文</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="button ghost" id="resetBtn">載入範例</button>
+        <button class="button primary" id="downloadAllBtn">下載全部 PNG</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="editor-panel">
+        <section class="intro">
+          <span class="eyebrow">CAROUSEL MAKER</span>
+          <h1>不用排版，<br />只要把內容放進來。</h1>
+          <p>每個分頁就是一張貼文。輸入文字、標記重點，版面會自動完成。</p>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <span class="step">01</span>
+            <div>
+              <h2>品牌設定</h2>
+              <p>所有頁面會同步套用</p>
+            </div>
+          </div>
+          <div class="field-grid">
+            <label>
+              <span>頁首名稱</span>
+              <input id="brandName" value="唐芯" />
+            </label>
+            <label>
+              <span>身份說明</span>
+              <input id="brandTitle" value="表達魅力學苑創辦人" />
+            </label>
+            <label class="wide">
+              <span>頁尾帳號</span>
+              <input id="handle" value="@speech.tc" />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <span class="step">02</span>
+            <div>
+              <h2>背景圖片</h2>
+              <p>建議使用直式人物照</p>
+            </div>
+          </div>
+          <label class="upload-card" for="imageUpload">
+            <input id="imageUpload" type="file" accept="image/*" />
+            <span class="upload-icon">＋</span>
+            <span><strong>上傳一張背景圖</strong><small>JPG、PNG，會自動裁切成 4:5</small></span>
+          </label>
+          <div class="range-row">
+            <label for="overlayRange">背景暗度</label>
+            <input id="overlayRange" type="range" min="15" max="80" value="49" />
+            <output id="overlayValue">49%</output>
+          </div>
+        </section>
+
+        <section class="panel-section pages-section">
+          <div class="section-heading">
+            <span class="step">03</span>
+            <div>
+              <h2>輪播內容</h2>
+              <p>用「【文字】」標出橘色重點</p>
+            </div>
+          </div>
+          <div id="pageTabs" class="page-tabs"></div>
+          <label class="content-field">
+            <span>第 <b id="currentPageLabel">1</b> 頁內容</span>
+            <textarea id="pageContent" rows="10"></textarea>
+          </label>
+          <div class="editor-actions">
+            <button class="button soft" id="addPageBtn">＋ 新增一頁</button>
+            <button class="text-button danger" id="deletePageBtn">刪除此頁</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="preview-panel">
+        <div class="preview-heading">
+          <div>
+            <span class="eyebrow">LIVE PREVIEW</span>
+            <h2>即時預覽</h2>
+          </div>
+          <div class="preview-actions">
+            <button class="icon-button" id="previousBtn" aria-label="上一頁">←</button>
+            <span><b id="previewPage">1</b> / <span id="previewTotal">1</span></span>
+            <button class="icon-button" id="nextBtn" aria-label="下一頁">→</button>
+          </div>
+        </div>
+
+        <div class="canvas-shell">
+          <canvas id="postCanvas" width="1080" height="1350"></canvas>
+        </div>
+
+        <div class="preview-footer">
+          <div>
+            <strong>1080 × 1350 px</strong>
+            <span>Instagram 直式貼文</span>
+          </div>
+          <button class="button dark" id="downloadCurrentBtn">下載這一張</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
